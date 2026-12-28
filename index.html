@@ -68,6 +68,7 @@ ul.cues li::before{content:"";width:22px;height:22px;margin-top:3px;background:u
 .done h2{font-size:42px}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .yn button{min-height:72px;font-size:20px}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sp div{border-radius:14px;padding:12px}.sp h4{margin:0 0 6px;font:800 22px 'Barlow Condensed',sans-serif}.sp ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:16px;font-weight:600}.ok{background:#dcefe3;color:#0f3d2e}.no{background:#fbe3d9;color:#5a1a05}.arm svg{width:100%;display:block;border-radius:16px}.lnk{background:transparent;color:var(--clay);text-decoration:underline;padding:4px;min-height:44px;font-weight:700}@media(max-width:380px){.sp{grid-template-columns:1fr}}
 .alert{background:#f7c948;color:#2a1d00;border-radius:16px;padding:16px;font-size:17px}
 textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;border-radius:12px;padding:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -150,10 +151,13 @@ const WW=SEG('C1DJgpjLqhQ','x',[
  ['Wrist weights: pivot pickoffs',50,60,'10 reps',1,0,'Links hips and arm in the throwing motion.',['Pivot and throw, no ball','Smooth, not hard']]
 ]);
 const mob=['erstr',...HIPS,...OVER],band=['erir','curl',...PULL,...WW,'pert'];
+const ARM='<svg viewBox="0 0 320 200" role="img" aria-label="Arm picture: red spots on the shoulder joint and inside of the elbow mean stop. Green muscles mean tired is OK."><rect width="320" height="200" fill="#0f3d2e"/><circle cx="70" cy="40" r="22" fill="#d9a07c"/><path d="M50 70h60l8 60H42z" fill="#d9a07c"/><path d="M108 74c30 4 60 14 82 26" stroke="#d9a07c" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M190 100c22 -18 40 -40 52 -62" stroke="#d9a07c" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="246" cy="30" r="13" fill="#d9a07c"/><ellipse cx="150" cy="86" rx="22" ry="9" fill="#5fb37f" opacity=".85" transform="rotate(16 150 86)"/><ellipse cx="218" cy="70" rx="18" ry="7" fill="#5fb37f" opacity=".85" transform="rotate(-55 218 70)"/><circle cx="110" cy="74" r="13" fill="none" stroke="#ff4d2e" stroke-width="5"/><circle cx="190" cy="104" r="12" fill="none" stroke="#ff4d2e" stroke-width="5"/><text x="20" y="160" fill="#ff8a6e" font-family="Barlow Condensed" font-weight="800" font-size="19">RED = shoulder joint, inside of elbow</text><text x="20" y="182" fill="#ff8a6e" font-family="Barlow Condensed" font-weight="800" font-size="19">Pain here: STOP and tell</text><text x="196" y="160" fill="#8fd6a8" font-family="Barlow Condensed" font-weight="800" font-size="19">GREEN = muscles</text><text x="196" y="182" fill="#8fd6a8" font-family="Barlow Condensed" font-weight="800" font-size="19">Tired here: OK</text></svg>';
+const SORE='<div class="arm">'+ARM+'</div><div class="sp"><div class="ok"><h4>OK: normal sore</h4><ul><li>Muscles feel tired or achy</li><li>Loosens up when you warm up</li><li>Gone in a day or two</li></ul></div><div class="no"><h4>STOP: tell coach and a parent</h4><ul><li>Pain in the elbow or shoulder joint</li><li>Sharp pain, or you feel a pop</li><li>It hurts while you throw</li><li>Swelling, numbness or tingling</li><li>Throws get slower or wild</li><li>Still hurts the next day, or hurts when resting</li></ul></div></div>';
+E.sore={n:'Sore or pain?',r:'Read once',s:1,t:0,html:SORE,w:'Not sure? Treat it as pain and tell someone. Telling early is how you keep playing.',c:[]};
 const SES=[
- {id:'p0a',n:'Arm prep, week A',sub:'No throwing. About 35 min.',ic:'band',cards:['intro',...WARM,...ROLL,...mob,...band]},
+ {id:'p0a',n:'Arm prep, week A',sub:'No throwing. About 35 min.',ic:'band',cards:['intro','sore',...WARM,...ROLL,...mob,...band]},
  {id:'p0b',n:'Arm prep, week B',sub:'Same as week A with more band reps. Still no throwing. About 40 min.',ic:'band',cards:[...WARM,...ROLL,...mob,...band]},
- {id:'thr',n:'Throwing day',sub:'Warmup, plyo wall drills, catch, recovery.',ic:'ball',cards:[...WARM,...ROLL,'erir','curl',...PULL,...WW,'pert','rev','piv','rollin','rock','walk','catch','up',...ROLL]},
+ {id:'thr',n:'Throwing day',sub:'Warmup, plyo wall drills, catch, recovery.',ic:'ball',cards:['sore',...WARM,...ROLL,'erir','curl',...PULL,...WW,'pert','rev','piv','rollin','rock','walk','catch','up',...ROLL]},
  {id:'rec',n:'Recovery day',sub:'Day after pitching. 15 min, no hard throws.',ic:'rest',cards:[...ROLL,'erstr',...HIPS,'erir',...PULL,'pert']}
 ];
 const IC={band:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d2e"/><path d="M14 46c10-22 26-22 36 0" fill="none" stroke="#d2552b" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="46" r="5" fill="#f7f5ef"/><circle cx="50" cy="46" r="5" fill="#f7f5ef"/></svg>',
@@ -182,9 +186,9 @@ function week(){
 function home(){
  document.body.classList.remove('playing');clearInterval(timer);st=null;sv('ac.run',null);
  app.innerHTML='<div class="pick">'+SES.map(s=>'<button class="ses" data-s="'+s.id+'">'+IC[s.ic]+'<span><h3>'+s.n+'</h3><small>'+s.sub+' '+s.cards.length+' cards.</small></span><span class="go">Go</span></button>').join('')+'</div>'+
- '<p class="note">Start with 2 weeks of arm prep (week A, then week B) before throwing days. In week B, do 12 to 15 reps on the band moves instead of 10. Coach tells you when to move up. Throw 3 days a week at most, never two hard days in a row.</p>'+
+ '<button class="lnk" id="sp">Sore or pain? How to tell</button>'+'<p class="note">Start with 2 weeks of arm prep (week A, then week B) before throwing days. In week B, do 12 to 15 reps on the band moves instead of 10. Coach tells you when to move up. Throw 3 days a week at most, never two hard days in a row.</p>'+
  '<p class="note">Demo clips are from Driveline Baseball\'s YouTube channel, except the 3 overhead stretches.</p>';
- app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>start(b.dataset.s));
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>start(b.dataset.s));document.getElementById('sp').onclick=()=>guide(home);
  week();
 }
 function start(id){if(!nm.value.trim()){nm.focus();nm.placeholder='Type your name first';return}st={s:id,i:0,set:0};sv('ac.run',st);try{history.pushState({ac:1},'')}catch(e){}card()}
@@ -197,8 +201,8 @@ function card(){
  const tm=e.t?'<div class="tm"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="#d2552b" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/><text id="sec" x="60" y="70" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="34" fill="currentColor">'+fmt(e.t)+'</text></svg><div><button class="pri" id="go">Start timer</button></div></div>':'';
  app.innerHTML='<div class="hd"><button id="x">Quit</button><span>'+(st.i+1)+' of '+tot+'</span><button id="bk"'+(st.i?'':' disabled')+'>Back</button></div><div class="bar"><b style="width:'+pct+'%"></b></div>'+
  '<article class="card"><h2>'+esc(e.n)+'</h2>'+
- (e.v?'<div class="vid'+(TALL.includes(e.v)?' tall':'')+'"><iframe src="https://www.youtube-nocookie.com/embed/'+e.v+'?playsinline=1&rel=0&modestbranding=1'+(e.b?'&start='+e.a+'&end='+e.b:'')+'" title="'+esc(e.n)+' demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="src">'+(e.b?'Plays just this move. Tap play again to repeat. ':'')+'Clip: '+esc(e.src||'Driveline Baseball')+'</p>':'<div class="field">'+FIELD+'</div>')+'<p class="why">'+esc(e.w)+'</p>'+
- '<div class="dose">'+(e.s>1?'<span>'+e.s+'<em>sets</em></span>':'')+'<span>'+esc(e.r)+'<em>'+(e.s>1?'each set':'in all')+'</em></span></div>'+
+ (e.v?'<div class="vid'+(TALL.includes(e.v)?' tall':'')+'"><iframe src="https://www.youtube-nocookie.com/embed/'+e.v+'?playsinline=1&rel=0&modestbranding=1'+(e.b?'&start='+e.a+'&end='+e.b:'')+'" title="'+esc(e.n)+' demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="src">'+(e.b?'Plays just this move. Tap play again to repeat. ':'')+'Clip: '+esc(e.src||'Driveline Baseball')+'</p>':e.html?e.html:'<div class="field">'+FIELD+'</div>')+'<p class="why">'+esc(e.w)+'</p>'+
+ (e.html?'':'<div class="dose">'+(e.s>1?'<span>'+e.s+'<em>sets</em></span>':'')+'<span>'+esc(e.r)+'<em>'+(e.s>1?'each set':'in all')+'</em></span></div>')+
  (e.m?'<p class="mvh">Moves in the clip</p><ol class="moves">'+e.m.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'')+'<ul class="cues">'+e.c.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>'+tm+sets+
  '<div class="row">'+(st.i?'<button class="sec" id="bk2">Back</button>':'')+(e.s>1&&st.set<e.s-1?'<button class="sec" id="st">Set '+(st.set+1)+' done</button>':'')+'<button class="pri" id="nx">'+(st.i===tot-1?'Finish':'Next')+'</button></div>'+
  '<p class="stop">Sharp pain in elbow or shoulder? Stop and tell a coach and a parent.</p></article>';
@@ -217,9 +221,15 @@ function run(T){
 }
 function done(){
  document.body.classList.remove('playing');clearInterval(timer);const ses=SES.find(x=>x.id===st.s);
- app.innerHTML='<article class="card done"><h2>Nice work.</h2><p style="margin:0;font-size:18px">Last question: any pain in your elbow or shoulder today?</p><div class="yn"><button class="sec" id="no">No pain</button><button class="sec" id="yes">Yes, some pain</button></div></article>';
+ app.innerHTML='<article class="card done"><h2>Nice work.</h2><p style="margin:0;font-size:18px">Last question: any <b>pain</b> in your elbow or shoulder today? Tired muscles don\'t count.</p><div class="yn"><button class="sec" id="no">No pain</button><button class="sec" id="yes">Yes, pain</button></div><button class="lnk" id="sp">Not sure? Sore or pain, how to tell</button></article>';
+ document.getElementById('sp').onclick=()=>guide(done);
  document.getElementById('no').onclick=()=>save(ses,false);
  document.getElementById('yes').onclick=()=>save(ses,true);
+}
+function guide(back){
+ clearInterval(timer);scrollTo(0,0);
+ app.innerHTML='<article class="card"><h2>Sore or pain?</h2>'+SORE+'<p class="why">'+esc(E.sore.w)+'</p><button class="pri" id="gb">Back</button></article>';
+ document.getElementById('gb').onclick=()=>back();
 }
 function save(ses,pain){
  log.push({d:today(),s:ses.id,pain,ts:Date.now()});
