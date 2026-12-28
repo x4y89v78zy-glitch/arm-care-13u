@@ -197,6 +197,7 @@ function home(){
 function start(id){if(!nm.value.trim()){nm.focus();nm.placeholder='Type your name first';return}st={s:id,i:0,set:0};sv('ac.run',st);try{history.pushState({ac:1},'')}catch(e){}card()}
 addEventListener('popstate',()=>{if(st&&document.body.classList.contains('playing')){if(st.i>0){st.i--;st.set=0;sv('ac.run',st);card();scrollTo(0,0);try{history.pushState({ac:1},'')}catch(e){}}else home()}});
 let ytP=null,ytPoll=null,ytReady=false,ytWait=null;
+window.acPlayer=()=>ytP;
 function ytStop(){clearInterval(ytPoll);ytPoll=null;try{ytP&&ytP.destroy()}catch(e){}ytP=null;ytWait=null}
 window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(ytWait)ytWait()};
 (()=>{const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)})();
