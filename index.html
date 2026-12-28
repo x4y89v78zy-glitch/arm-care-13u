@@ -69,6 +69,7 @@ ul.cues li::before{content:"";width:22px;height:22px;margin-top:3px;background:u
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .yn button{min-height:72px;font-size:20px}
 .sp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sp div{border-radius:14px;padding:12px}.sp h4{margin:0 0 6px;font:800 22px 'Barlow Condensed',sans-serif}.sp ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:16px;font-weight:600}.ok{background:#dcefe3;color:#0f3d2e}.no{background:#fbe3d9;color:#5a1a05}.arm svg{width:100%;display:block;border-radius:16px}.lnk{background:transparent;color:var(--clay);text-decoration:underline;padding:4px;min-height:44px;font-weight:700}@media(max-width:380px){.sp{grid-template-columns:1fr}}
+.grp{margin:0 0 -10px;font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--clay)}.vid #yt,.vid>div>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .alert{background:#f7c948;color:#2a1d00;border-radius:16px;padding:16px;font-size:17px}
 textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;border-radius:12px;padding:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -104,7 +105,8 @@ const E={
  up:{n:'Upward tosses',r:'10 at 1000 g, 10 at 450 g',s:2,t:0,v:'YT2BnGhHNzY',w:'Easy cooldown that moves blood through the shoulder.',c:['Toss straight up and catch','Relaxed arm']},
  pullr:{n:'Band pull-aparts',r:'10 reps, light',s:1,t:0,v:'FXLvxGEGCks',w:'Cools down the upper back after throwing.',c:['Light band','Easy squeeze']}
 };
-const SEG=(v,pre,list)=>list.map((x,i)=>{const k=pre+(i+1);E[k]={n:x[0],a:x[1],b:x[2],r:x[3],s:x[4]||1,t:x[5]||0,v,w:x[6],c:x[7]};return k});
+const SEG=(v,pre,list)=>list.map((x,i)=>{const k=pre+(i+1);E[k]={n:x[0],a:x[1],b:x[2],r:x[3],s:x[4]||1,t:x[5]||0,v,w:x[6],c:x[7],g:pre,gi:i+1,gn:list.length};return k});
+const GN={w:'Warmup',r:'Foam roll',h:'Hip mobility',o:'Overhead stretch',p:'Band pull-aparts',x:'Wrist weights'};
 const WARM=SEG('KxltfefBKfY','w',[
  ['Toe walks',1,7,'10 yards forward',1,0,'Wakes up feet, ankles and calves.',['Up on your toes','Small quick steps']],
  ['Heel walks',7,11,'10 yards backward',1,0,'Stretches the shins and calves.',['Toes up off the ground','Hands on hips']],
@@ -138,6 +140,7 @@ const OVER=['o1','o2','o3'];
 E.o1={n:'Band overhead stretch',r:'30 sec each side',s:1,t:30,v:'PmtJiwaiANA',src:'Bullett Performance Training',w:'Opens the shoulder for reaching overhead.',c:['Band tied up high, hold it with one hand','Sit your hips back and let the band pull your arm up','Breathe, stretch, never pain']};
 E.o2={n:'Band pull-down stretch',r:'30 sec each side',s:1,t:30,v:'j7wtvvsjjg0',src:'The Barbell Physio',w:'Loosens the bottom of the shoulder joint.',c:['Band tied low, loop it around your upper arm','Rest your hand on something at shoulder height','Lean away so the band pulls your arm down']};
 E.o3={n:'Band across-body stretch',r:'30 sec each side',s:1,t:30,v:'rzggYXdBPJI',src:'Ballistic Performance',w:'Loosens the back of the shoulder.',c:['Band around your upper arm, tied off to the side','Other hand pulls your arm across your chest','Stretch, never pain']};
+OVER.forEach((k,i)=>Object.assign(E[k],{g:'o',gi:i+1,gn:OVER.length}));
 const PULL=SEG('FXLvxGEGCks','p',[
  ['Band pull-aparts: front',0,9,'10 reps',1,0,'Builds the upper back muscles that hold the shoulder in place.',['Arms straight out in front, band at chest height','Pull the band apart until your arms are out to the sides','Squeeze shoulder blades together']],
  ['Band pull-aparts: diagonal',9,21,'5 each way',1,0,'Works the upper back at a different angle.',['Arms straight','Pull one hand up high and one down low','Switch which hand goes up']],
@@ -184,7 +187,7 @@ function week(){
  document.getElementById('wk').setAttribute('aria-label','Last 14 days: '+n+' sessions in the last 7 days');
 }
 function home(){
- document.body.classList.remove('playing');clearInterval(timer);st=null;sv('ac.run',null);
+ document.body.classList.remove('playing');clearInterval(timer);ytStop();st=null;sv('ac.run',null);
  app.innerHTML='<div class="pick">'+SES.map(s=>'<button class="ses" data-s="'+s.id+'">'+IC[s.ic]+'<span><h3>'+s.n+'</h3><small>'+s.sub+' '+s.cards.length+' cards.</small></span><span class="go">Go</span></button>').join('')+'</div>'+
  '<button class="lnk" id="sp">Sore or pain? How to tell</button>'+'<p class="note">Start with 2 weeks of arm prep (week A, then week B) before throwing days. In week B, do 12 to 15 reps on the band moves instead of 10. Coach tells you when to move up. Throw 3 days a week at most, never two hard days in a row.</p>'+
  '<p class="note">Demo clips are from Driveline Baseball\'s YouTube channel, except the 3 overhead stretches.</p>';
@@ -193,15 +196,28 @@ function home(){
 }
 function start(id){if(!nm.value.trim()){nm.focus();nm.placeholder='Type your name first';return}st={s:id,i:0,set:0};sv('ac.run',st);try{history.pushState({ac:1},'')}catch(e){}card()}
 addEventListener('popstate',()=>{if(st&&document.body.classList.contains('playing')){if(st.i>0){st.i--;st.set=0;sv('ac.run',st);card();scrollTo(0,0);try{history.pushState({ac:1},'')}catch(e){}}else home()}});
+let ytP=null,ytPoll=null,ytReady=false,ytWait=null;
+function ytStop(){clearInterval(ytPoll);ytPoll=null;try{ytP&&ytP.destroy()}catch(e){}ytP=null;ytWait=null}
+window.onYouTubeIframeAPIReady=()=>{ytReady=true;if(ytWait)ytWait()};
+(()=>{const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)})();
+function ytPlain(e){const el=document.getElementById('yt');if(el)el.outerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+e.v+'?playsinline=1&rel=0&modestbranding=1&start='+e.a+'&end='+e.b+'" title="'+esc(e.n)+' demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}
+function ytSeg(e){
+ const make=()=>{if(!document.getElementById('yt'))return;
+  ytP=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:e.v,playerVars:{start:e.a,end:e.b,playsinline:1,rel:0,modestbranding:1},
+   events:{onStateChange:ev=>{if(ev.data===0){ev.target.seekTo(e.a,true);ev.target.pauseVideo()}}}});
+  ytPoll=setInterval(()=>{try{if(!ytP||!ytP.getPlayerState)return;const st=ytP.getPlayerState(),t=ytP.getCurrentTime();
+   if(st===1&&t>=e.b-0.2){ytP.pauseVideo();ytP.seekTo(e.a,true)}else if((st===1||st===3)&&t<e.a-0.7){ytP.seekTo(e.a,true)}}catch(x){}},200)};
+ if(ytReady&&window.YT&&YT.Player)make();else{ytWait=make;setTimeout(()=>{if(!ytReady&&ytWait===make){ytWait=null;ytPlain(e)}},5000)}
+}
 function card(){
- document.body.classList.add('playing');clearInterval(timer);
+ document.body.classList.add('playing');clearInterval(timer);ytStop();
  const ses=SES.find(x=>x.id===st.s),k=ses.cards[st.i],e=E[k],tot=ses.cards.length;
  const pct=Math.round(st.i/tot*100);
  const sets=e.s>1?'<div class="sets" aria-label="Sets">'+Array.from({length:e.s},(_,j)=>'<i class="'+(j<st.set?'on':'')+'"></i>').join('')+'</div>':'';
  const tm=e.t?'<div class="tm"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="#d2552b" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/><text id="sec" x="60" y="70" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="34" fill="currentColor">'+fmt(e.t)+'</text></svg><div><button class="pri" id="go">Start timer</button></div></div>':'';
  app.innerHTML='<div class="hd"><button id="x">Quit</button><span>'+(st.i+1)+' of '+tot+'</span><button id="bk"'+(st.i?'':' disabled')+'>Back</button></div><div class="bar"><b style="width:'+pct+'%"></b></div>'+
- '<article class="card"><h2>'+esc(e.n)+'</h2>'+
- (e.v?'<div class="vid'+(TALL.includes(e.v)?' tall':'')+'"><iframe src="https://www.youtube-nocookie.com/embed/'+e.v+'?playsinline=1&rel=0&modestbranding=1'+(e.b?'&start='+e.a+'&end='+e.b:'')+'" title="'+esc(e.n)+' demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="src">'+(e.b?'Plays just this move. Tap play again to repeat. ':'')+'Clip: '+esc(e.src||'Driveline Baseball')+'</p>':e.html?e.html:'<div class="field">'+FIELD+'</div>')+'<p class="why">'+esc(e.w)+'</p>'+
+ '<article class="card">'+(e.g?'<p class="grp">'+GN[e.g]+' '+e.gi+' of '+e.gn+'</p>':'')+'<h2>'+esc(e.n)+'</h2>'+
+ (e.v&&e.b?'<div class="vid'+(TALL.includes(e.v)?' tall':'')+'"><div id="yt"></div></div><p class="src">Plays just this move, then stops. Tap play to repeat. Clip: '+esc(e.src||'Driveline Baseball')+'</p>':e.v?'<div class="vid'+(TALL.includes(e.v)?' tall':'')+'"><iframe src="https://www.youtube-nocookie.com/embed/'+e.v+'?playsinline=1&rel=0&modestbranding=1'+(e.b?'&start='+e.a+'&end='+e.b:'')+'" title="'+esc(e.n)+' demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="src">'+(e.b?'Plays just this move. Tap play again to repeat. ':'')+'Clip: '+esc(e.src||'Driveline Baseball')+'</p>':e.html?e.html:'<div class="field">'+FIELD+'</div>')+'<p class="why">'+esc(e.w)+'</p>'+
  (e.html?'':'<div class="dose">'+(e.s>1?'<span>'+e.s+'<em>sets</em></span>':'')+'<span>'+esc(e.r)+'<em>'+(e.s>1?'each set':'in all')+'</em></span></div>')+
  (e.m?'<p class="mvh">Moves in the clip</p><ol class="moves">'+e.m.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'')+'<ul class="cues">'+e.c.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>'+tm+sets+
  '<div class="row">'+(st.i?'<button class="sec" id="bk2">Back</button>':'')+(e.s>1&&st.set<e.s-1?'<button class="sec" id="st">Set '+(st.set+1)+' done</button>':'')+'<button class="pri" id="nx">'+(st.i===tot-1?'Finish':'Next')+'</button></div>'+
@@ -211,6 +227,7 @@ function card(){
  document.getElementById('nx').onclick=()=>{if(st.i===tot-1)return done();st.i++;st.set=0;sv('ac.run',st);card();scrollTo(0,0)};
  const sb=document.getElementById('st');if(sb)sb.onclick=()=>{st.set++;sv('ac.run',st);card()};
  const go=document.getElementById('go');if(go)go.onclick=()=>run(e.t);
+ if(e.v&&e.b)ytSeg(e);
 }
 function fmt(s){return s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s)}
 function run(T){
@@ -220,7 +237,7 @@ function run(T){
  tick();timer=setInterval(tick,1000);
 }
 function done(){
- document.body.classList.remove('playing');clearInterval(timer);const ses=SES.find(x=>x.id===st.s);
+ document.body.classList.remove('playing');clearInterval(timer);ytStop();const ses=SES.find(x=>x.id===st.s);
  app.innerHTML='<article class="card done"><h2>Nice work.</h2><p style="margin:0;font-size:18px">Last question: any <b>pain</b> in your elbow or shoulder today? Tired muscles don\'t count.</p><div class="yn"><button class="sec" id="no">No pain</button><button class="sec" id="yes">Yes, pain</button></div><button class="lnk" id="sp">Not sure? Sore or pain, how to tell</button></article>';
  document.getElementById('sp').onclick=()=>guide(done);
  document.getElementById('no').onclick=()=>save(ses,false);
