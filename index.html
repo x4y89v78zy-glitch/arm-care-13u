@@ -89,7 +89,7 @@ textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;border-radius:12
 
 <script>
 {
-const VER='2026-12-28f';
+const VER='2026-12-29a';
 try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{const m=/const VER='([^']+)'/.exec(h);if(m&&m[1]!==VER&&sessionStorage.getItem('ac.ver')!==m[1]){sessionStorage.setItem('ac.ver',m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}
 // Set to true to send each check-in automatically to the Netlify 'checkin' form.
 const AUTO_SEND=true;
@@ -160,11 +160,12 @@ const mob=['erstr',...HIPS,...OVER],band=['erir','curl',...PULL,...WW,'pert'];
 const ARM='<svg viewBox="0 0 320 236" role="img" aria-label="Arm picture: red circles on the elbow and shoulder joints mean stop. Green muscles mean tired is OK."><rect width="320" height="236" fill="#0f3d2e"/><circle cx="70" cy="40" r="22" fill="#d9a07c"/><path d="M50 70h60l8 60H42z" fill="#d9a07c"/><path d="M108 74c30 4 60 14 82 26" stroke="#d9a07c" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M190 100c22 -18 40 -40 52 -62" stroke="#d9a07c" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="246" cy="30" r="13" fill="#d9a07c"/><ellipse cx="150" cy="86" rx="22" ry="9" fill="#5fb37f" opacity=".85" transform="rotate(16 150 86)"/><ellipse cx="218" cy="70" rx="18" ry="7" fill="#5fb37f" opacity=".85" transform="rotate(-55 218 70)"/><circle cx="110" cy="74" r="13" fill="none" stroke="#ff4d2e" stroke-width="5"/><circle cx="190" cy="104" r="12" fill="none" stroke="#ff4d2e" stroke-width="5"/><text x="20" y="160" fill="#ff8a6e" font-family="Barlow Condensed" font-weight="800" font-size="19">RED = elbow and shoulder joints</text><text x="20" y="182" fill="#ff8a6e" font-family="Barlow Condensed" font-weight="800" font-size="19">Pain here: STOP and tell</text><text x="20" y="206" fill="#8fd6a8" font-family="Barlow Condensed" font-weight="800" font-size="19">GREEN = muscles (upper arm, forearm)</text><text x="20" y="228" fill="#8fd6a8" font-family="Barlow Condensed" font-weight="800" font-size="19">Tired or achy here: OK</text></svg>';
 const SORE='<div class="arm">'+ARM+'</div><div class="sp"><div class="ok"><h4>OK: normal sore</h4><ul><li>Muscles feel tired or achy</li><li>Loosens up when you warm up</li><li>Gone in a day or two</li></ul></div><div class="no"><h4>STOP: tell coach and a parent</h4><ul><li>Pain in the elbow or shoulder joint</li><li>Sharp pain, or you feel a pop</li><li>It hurts while you throw</li><li>Swelling, numbness or tingling</li><li>Throws get slower or wild</li><li>Elbow or shoulder joint still hurts the next day, or hurts when resting</li></ul></div></div>';
 E.sore={n:'Sore or pain?',r:'Read once',s:1,t:0,html:SORE,w:'Not sure? Treat it as pain and tell someone. Telling early is how you keep playing.',c:[]};
+const OLD={p0a:['intro','sore',...WARM,...ROLL,...mob,...band],p0b:[...WARM,...ROLL,...mob,...band],thr:['sore',...WARM,...ROLL,'erir','curl',...PULL,...WW,'pert','rev','piv','rollin','rock','walk','catch','up',...ROLL],rec:[...ROLL,'erstr',...HIPS,'erir',...PULL,'pert']};
 const SES=[
- {id:'p0a',n:'Arm prep, week A',sub:'No throwing. About 35 min.',ic:'band',cards:['intro','sore',...WARM,...ROLL,...mob,...band]},
- {id:'p0b',n:'Arm prep, week B',sub:'Same as week A with more band reps. Still no throwing. About 40 min.',ic:'band',cards:[...WARM,...ROLL,...mob,...band]},
- {id:'thr',n:'Throwing day',sub:'Warmup, plyo wall drills, catch, recovery.',ic:'ball',cards:['sore',...WARM,...ROLL,'erir','curl',...PULL,...WW,'pert','rev','piv','rollin','rock','walk','catch','up',...ROLL]},
- {id:'rec',n:'Recovery day',sub:'Day after pitching. 15 min, no hard throws.',ic:'rest',cards:[...ROLL,'erstr',...HIPS,'erir',...PULL,'pert']}
+ {id:'p0a',n:'Arm prep, week A',sub:'No throwing. About 30 min.',ic:'band',cards:['intro','sore',...WARM,...mob,...band]},
+ {id:'p0b',n:'Arm prep, week B',sub:'Same as week A with more band reps. Still no throwing. About 35 min.',ic:'band',cards:[...WARM,...mob,...band]},
+ {id:'thr',n:'Throwing day',sub:'Warmup, plyo wall drills, catch, recovery.',ic:'ball',cards:['sore',...WARM,'erir','curl',...PULL,...WW,'pert','rev','piv','rollin','rock','walk','catch','up']},
+ {id:'rec',n:'Recovery day',sub:'Day after pitching. About 12 min, no hard throws.',ic:'rest',cards:['erstr',...HIPS,'erir',...PULL,'pert']}
 ];
 const IC={band:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d2e"/><path d="M14 46c10-22 26-22 36 0" fill="none" stroke="#d2552b" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="46" r="5" fill="#f7f5ef"/><circle cx="50" cy="46" r="5" fill="#f7f5ef"/></svg>',
  ball:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d2e"/><circle cx="32" cy="32" r="18" fill="#f7f5ef"/><path d="M20 20c6 6 6 18 0 24M44 20c-6 6-6 18 0 24" fill="none" stroke="#d2552b" stroke-width="2.5" stroke-dasharray="3 3"/></svg>',
@@ -219,7 +220,7 @@ function ytSeg(e){
 }
 function card(){
  document.body.classList.add('playing');clearInterval(timer);ytStop();
- const ses=SES.find(x=>x.id===st.s),k=ses.cards[st.i],e=E[k],tot=ses.cards.length;
+ const ses=SES.find(x=>x.id===st.s);if(st.i>=ses.cards.length)st.i=ses.cards.length-1;const k=ses.cards[st.i],e=E[k],tot=ses.cards.length;st.k=k;sv('ac.run',st);
  const pct=Math.round(st.i/tot*100);
  const sets=e.s>1?'<div class="sets" aria-label="Sets">'+Array.from({length:e.s},(_,j)=>'<i class="'+(j<st.set?'on':'')+'"></i>').join('')+'</div>':'';
  const tm=e.t?'<div class="tm"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="#d2552b" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/><text id="sec" x="60" y="70" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="34" fill="currentColor">'+fmt(e.t)+'</text></svg><div><button class="pri" id="go">Start timer</button></div></div>':'';
@@ -269,6 +270,8 @@ function save(ses,pain){
  document.getElementById('hm').onclick=home;
 }
 week();
+if(st&&SES.find(x=>x.id===st.s)&&!st.k&&OLD[st.s]){const o=OLD[st.s],cur=SES.find(x=>x.id===st.s).cards;let j=st.i;while(j<o.length&&!cur.includes(o[j]))j++;st.k=o[j];st.set=o[st.i]===o[j]?st.set:0}
+if(st&&st.k){const cur=(SES.find(x=>x.id===st.s)||{}).cards||[];const ix=cur.indexOf(st.k);if(ix>=0)st.i=ix;else st=null}
 if(st&&SES.find(x=>x.id===st.s)){try{history.pushState({ac:1},'')}catch(e){}card()}else home();
 }
 </script>
