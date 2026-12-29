@@ -97,7 +97,7 @@ textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;border-radius:12
 
 <script>
 {
-const VER='2026-12-29c';
+const VER='2026-12-29d';
 const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{const m=/const VER='([^']+)'/.exec(h);if(m&&m[1]!==VER&&sessionStorage.getItem('ac.ver')!==m[1]){sessionStorage.setItem('ac.ver',m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}
 // Set to true to send each check-in automatically to the Netlify 'checkin' form.
@@ -113,8 +113,8 @@ const E={
  rollin:{n:'Roll-ins',r:'5 at 450 g, 5 at 225 g',s:1,t:0,v:'d7HR-TgRp9E',w:'Builds a smooth arm path into release.',c:['Ball rolls down glove arm into hand','Keep it moving into the throw']},
  rock:{n:'Rockers',r:'2 at 225 g, 2 at 150 g, 1 at 100 g',s:1,t:0,v:'k142cK48f-w',w:'Adds rhythm and lower body to the throw.',c:['Rock back and forth in stride','Throw on the third rock']},
  walk:{n:'Walking windups',r:'2 at 225 g, 2 at 150 g, 1 at 100 g',s:1,t:0,v:'JnRsvjU2L2s',w:'Links the whole body into the throw.',c:['Walk into it for rhythm','Medium effort only']},
- catch:{n:'Catch and long toss',r:'Coach\'s distance this week',s:1,t:0,v:'',w:'Builds arm strength for the bigger field, a little more each week.',c:['Start at 30 ft, back up only while it stays easy','Arc out, then walk in throwing on a line','Never past this week\'s max distance']},
- catch30:{n:'Easy catch, 30 ft max',r:'5 to 10 min, easy',s:1,t:0,v:'',w:'Wakes the arm back up after the layoff without stressing it.',c:['Start close, about 15 to 20 ft','Back up to 30 ft at most, and only if it feels easy','Easy, smooth throws. No long toss and no hard throws yet','Stop if anything hurts']},
+ catch:{n:'Catch and long toss',r:'Coach\'s distance this week',s:1,t:0,v:'',w:'Builds arm strength for the bigger field, a little more each week.',c:['Start at 45 to 60 ft, back up only while it stays easy','Arc out, then walk in throwing on a line','Never past this week\'s max distance']},
+ catch30:{n:'Easy catch at 60 ft',r:'5 to 10 min, easy',s:1,t:0,v:'',w:'Wakes the arm back up after the layoff without stressing it.',c:['Start closer to loosen up, then move out to 60 ft','Week 2: go out toward 90 ft only if it feels easy','Easy, smooth throws. No long toss and no hard throws yet','Stop if anything hurts']},
  up:{n:'Upward tosses',r:'10 at 1000 g, 10 at 450 g',s:2,t:0,v:'YT2BnGhHNzY',w:'Easy cooldown that moves blood through the shoulder.',c:['Toss straight up and catch','Relaxed arm']},
  pullr:{n:'Band pull-aparts',r:'10 reps, light',s:1,t:0,v:'FXLvxGEGCks',w:'Cools down the upper back after throwing.',c:['Light band','Easy squeeze']}
 };
@@ -172,7 +172,7 @@ const SORE='<div class="arm">'+ARM+'</div><div class="sp"><div class="ok"><h4>OK
 E.sore={n:'Sore or pain?',r:'Read once',s:1,t:0,html:SORE,w:'Not sure? Treat it as pain and tell someone. Telling early is how you keep playing.',c:[]};
 const OLD={p0a:['intro','sore',...WARM,...ROLL,...mob,...band],p0b:[...WARM,...ROLL,...mob,...band],thr:['sore',...WARM,...ROLL,'erir','curl',...PULL,...WW,'pert','rev','piv','rollin','rock','walk','catch','up',...ROLL],rec:[...ROLL,'erstr',...HIPS,'erir',...PULL,'pert']};
 const SES=[
- {id:'p0a',n:'Throw day, weeks 1 and 2',sub:'Warmup and bands, then easy catch, 30 ft max. About 35 min.',ic:'ball',cards:['intro','sore',...WARM,...mob,...band,'catch30']},
+ {id:'p0a',n:'Throw day, weeks 1 and 2',sub:'Warmup and bands, then easy catch at 60 ft. About 35 min.',ic:'ball',cards:['intro','sore',...WARM,...mob,...band,'catch30']},
  {id:'thr',n:'Throw day, week 3 on',sub:'Warmup and bands, plyo wall drills, then catch.',ic:'ball',cards:['sore',...WARM,'erir','curl',...PULL,...WW,'pert','rev','piv','rollin','rock','walk','catch','up']},
  {id:'rec',n:'Off day',sub:'Days between throw days, and the day after pitching. No throwing. About 12 min.',ic:'rest',cards:['erstr',...HIPS,'erir',...PULL,'pert']}
 ];
@@ -180,7 +180,7 @@ const IC={band:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fi
  ball:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d2e"/><circle cx="32" cy="32" r="18" fill="#f7f5ef"/><path d="M20 20c6 6 6 18 0 24M44 20c-6 6-6 18 0 24" fill="none" stroke="#d2552b" stroke-width="2.5" stroke-dasharray="3 3"/></svg>',
  rest:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d2e"/><path d="M40 16a17 17 0 1 0 10 28A14 14 0 0 1 40 16z" fill="#f7f5ef"/><circle cx="22" cy="20" r="2" fill="#d2552b"/><circle cx="16" cy="30" r="1.5" fill="#d2552b"/></svg>'};
 const TALL=['0KHE7wQ6bME','KxltfefBKfY','Ye4PoLsH5O0','PmtJiwaiANA'];
-const FIELD='<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#0f3d2e"/><path d="M160 170 60 70a141 141 0 0 1 200 0z" fill="#1d5a43"/><path d="M160 150 110 100 160 50 210 100z" fill="#b5653f"/><path d="M160 150 110 100 160 50 210 100z" fill="none" stroke="#f7f5ef" stroke-width="2"/><circle cx="160" cy="102" r="6" fill="#d9a07c"/><path d="M40 160C100 20 220 20 280 160" fill="none" stroke="#f7f5ef" stroke-width="3" stroke-dasharray="6 8"/><text x="160" y="30" fill="#f7f5ef" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="20">30 ft out, then back in on a line</text></svg>';
+const FIELD='<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#0f3d2e"/><path d="M160 170 60 70a141 141 0 0 1 200 0z" fill="#1d5a43"/><path d="M160 150 110 100 160 50 210 100z" fill="#b5653f"/><path d="M160 150 110 100 160 50 210 100z" fill="none" stroke="#f7f5ef" stroke-width="2"/><circle cx="160" cy="102" r="6" fill="#d9a07c"/><path d="M40 160C100 20 220 20 280 160" fill="none" stroke="#f7f5ef" stroke-width="3" stroke-dasharray="6 8"/><text x="160" y="30" fill="#f7f5ef" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="20">Back up to your distance, then walk in</text></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -202,7 +202,7 @@ function week(){
 function home(){
  document.body.classList.remove('playing');clearInterval(timer);ytStop();st=null;sv('ac.run',null);
  app.innerHTML='<div class="pick">'+SES.map(s=>'<button class="ses" data-s="'+s.id+'">'+IC[s.ic]+'<span><h3>'+s.n+'</h3><small>'+s.sub+' '+s.cards.length+' cards.</small></span><span class="go">Go</span></button>').join('')+'</div>'+
- '<button class="lnk" id="sp">Sore or pain? How to tell</button>'+(standalone?'':'<details class="inst"><summary>Put Arm care on your phone</summary><p><b>iPhone (Safari):</b> tap the Share button (square with an arrow), scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.</p><p><b>Android (Chrome):</b> tap the three dots at the top right, tap <b>Add to Home screen</b> or <b>Install app</b>, then <b>Add</b>.</p><p>Then open Arm care from the icon. It opens full screen, like an app.</p></details>')+'<p class="note">Throw every other day, with an off day in between. Never throw two days in a row. Weeks 1 and 2: easy catch only, 30 ft max. Week 3 on: coach tells you when to switch to the week 3 throw day.</p>'+
+ '<button class="lnk" id="sp">Sore or pain? How to tell</button>'+(standalone?'':'<details class="inst"><summary>Put Arm care on your phone</summary><p><b>iPhone (Safari):</b> tap the Share button (square with an arrow), scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.</p><p><b>Android (Chrome):</b> tap the three dots at the top right, tap <b>Add to Home screen</b> or <b>Install app</b>, then <b>Add</b>.</p><p>Then open Arm care from the icon. It opens full screen, like an app.</p></details>')+'<p class="note">Throw every other day, with an off day in between. Never throw two days in a row. Weeks 1 and 2: easy catch at 60 ft, building toward 90 ft. Week 3 on: coach tells you when to switch to the week 3 throw day.</p>'+
  '<p class="note">Demo clips are from Driveline Baseball\'s YouTube channel, except the 3 overhead stretches.</p>';
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>start(b.dataset.s));document.getElementById('sp').onclick=()=>guide(home);
  week();
