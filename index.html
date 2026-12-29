@@ -98,7 +98,7 @@ textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;border-radius:12
 
 <script>
 {
-const VER='2026-12-29e';
+const VER='2026-12-29f';
 const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{const m=/const VER='([^']+)'/.exec(h);if(m&&m[1]!==VER&&sessionStorage.getItem('ac.ver')!==m[1]){sessionStorage.setItem('ac.ver',m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}
 // Set to true to send each check-in automatically to the Netlify 'checkin' form.
@@ -106,18 +106,19 @@ const AUTO_SEND=true;
 const E={
  intro:{n:'Why we do arm care',r:'Watch once',s:1,t:0,v:'0KHE7wQ6bME',w:'Young arms build capacity first, then strength.',c:['Watch this once before your first session','Every card after this is about 1 minute']},
  erstr:{n:'Band shoulder and neck stretch',r:'30 sec each side',s:2,t:30,v:'vxL-SycsVqs',w:'Opens the back of the shoulder and neck that get tight from throwing.',c:['Band tied up high, hold it with your arm overhead','Lean away, other hand tilts your head to the side','Stretch, never pain']},
- erir:{n:'Band rotations',r:'10 reps',s:2,t:0,v:'nhGjR7VBxmA',w:'Strengthens the rotator cuff that slows the arm down.',c:['Band around your wrist','Rest your elbow on your other arm, out in front at shoulder height','Turn your forearm up until it points at the ceiling, then lower it slowly']},
- curl:{n:'Band curls to forehead',r:'10 reps',s:2,t:0,v:'_UEeb6-3ccM',w:'The biceps help protect the elbow when you throw.',c:['Face the band, arms straight out in front','Bend your elbows and bring your hands to your forehead','Elbows stay up, go back out slowly']},
- pert:{n:'Shoulder perturbations',r:'10 sec of taps',s:2,t:0,v:'HzL4YZ46bkA',w:'Teaches the shoulder to stay steady when pushed.',c:['Sit, hold a ball with your arm up like you are about to throw','A partner taps your hand and arm from different sides','Keep your arm from moving']},
+ erir:{n:'Band rotations',r:'10 reps',s:1,t:0,v:'nhGjR7VBxmA',w:'Strengthens the rotator cuff that slows the arm down.',c:['Band around your wrist','Rest your elbow on your other arm, out in front at shoulder height','Turn your forearm up until it points at the ceiling, then lower it slowly']},
+ curl:{n:'Band curls to forehead',r:'10 reps',s:1,t:0,v:'_UEeb6-3ccM',w:'The biceps help protect the elbow when you throw.',c:['Face the band, arms straight out in front','Bend your elbows and bring your hands to your forehead','Elbows stay up, go back out slowly']},
+ pert:{n:'Shoulder perturbations',r:'10 taps',s:1,t:0,v:'HzL4YZ46bkA',w:'Teaches the shoulder to stay steady when pushed.',c:['Sit, hold a ball with your arm up like you are about to throw','A partner taps your hand and arm from different sides','Keep your arm from moving']},
  rev:{n:'Reverse throws',r:'5 at 1000 g, 5 at 450 g',s:1,t:0,v:'ra0fSlXTNmM',w:'Warms up the arm\'s slowing-down muscles at low effort.',c:['Back to the wall, close range','Low effort, let the ball swing']},
  piv:{n:'Pivot pickoffs',r:'10 at 450 g',s:1,t:0,v:'WPOU8wji3FE',w:'Grooves hip and shoulder turn without much arm stress.',c:['Start square, pivot and throw','Smooth, not hard']},
  rollin:{n:'Roll-ins',r:'5 at 450 g, 5 at 225 g',s:1,t:0,v:'d7HR-TgRp9E',w:'Builds a smooth arm path into release.',c:['Ball rolls down glove arm into hand','Keep it moving into the throw']},
  rock:{n:'Rockers',r:'2 at 225 g, 2 at 150 g, 1 at 100 g',s:1,t:0,v:'k142cK48f-w',w:'Adds rhythm and lower body to the throw.',c:['Rock back and forth in stride','Throw on the third rock']},
  walk:{n:'Walking windups',r:'2 at 225 g, 2 at 150 g, 1 at 100 g',s:1,t:0,v:'JnRsvjU2L2s',w:'Links the whole body into the throw.',c:['Walk into it for rhythm','Medium effort only']},
  catch:{n:'Catch and long toss',r:'Coach\'s distance this week',s:1,t:0,v:'',w:'Builds arm strength for the bigger field, a little more each week.',c:['Start at 45 to 60 ft, back up only while it stays easy','Arc out, then walk in throwing on a line','Never past this week\'s max distance']},
- catch30:{n:'Easy catch at 60 ft',r:'5 to 10 min, easy',s:1,t:0,v:'',w:'Wakes the arm back up after the layoff without stressing it.',c:['Start closer to loosen up, then move out to 60 ft','Week 2: go out toward 90 ft only if it feels easy','Easy, smooth throws. No long toss and no hard throws yet','Stop if anything hurts']},
+ catch30:{n:'Easy catch at 60 ft',r:'Easy, go by feel',s:1,t:0,v:'',w:'Wakes the arm back up after the layoff without stressing it.',c:['Start closer to loosen up, then move out to 60 ft','Week 2: go out toward 90 ft only if it feels easy','Throw on an arc, well under 80% effort. No hard throws yet','Stop if anything hurts']},
  up:{n:'Upward tosses',r:'10 at 1000 g, 10 at 450 g',s:2,t:0,v:'YT2BnGhHNzY',w:'Easy cooldown that moves blood through the shoulder.',c:['Toss straight up and catch','Relaxed arm']},
- pullr:{n:'Band pull-aparts',r:'10 reps, light',s:1,t:0,v:'FXLvxGEGCks',w:'Cools down the upper back after throwing.',c:['Light band','Easy squeeze']}
+ pullr:{n:'Band pull-aparts (cooldown)',r:'10 reps',s:2,t:0,v:'FXLvxGEGCks',a:0,b:9,w:'Cools down the upper back after throwing.',c:['Arms straight out in front','Pull the band apart, squeeze shoulder blades','Light band, easy pace']},
+ pron:{n:'Wrist weights: pronation swings (cooldown)',r:'5 reps',s:1,t:0,v:'C1DJgpjLqhQ',a:10,b:22,w:'Loosens the forearm after throwing.',c:['Swing arms, turn thumbs down','Light and smooth']}
 };
 const SEG=(v,pre,list)=>list.map((x,i)=>{const k=pre+(i+1);E[k]={n:x[0],a:x[1],b:x[2],r:x[3],s:x[4]||1,t:x[5]||0,v,w:x[6],c:x[7],g:pre,gi:i+1,gn:list.length};return k});
 const GN={w:'Warmup',r:'Foam roll',h:'Hip mobility',o:'Overhead stretch',p:'Band pull-aparts',x:'Wrist weights'};
@@ -162,7 +163,7 @@ const PULL=SEG('FXLvxGEGCks','p',[
  ['Band pull-aparts: arms bent',27,32,'10 reps',1,0,'Strengthens the rotator cuff in throwing position.',['Elbows bent at 90, out at shoulder height','Turn your hands up and back against the band','Slow back down']]
 ]);
 const WW=SEG('C1DJgpjLqhQ','x',[
- ['Wrist weights: pronation swings',10,22,'10 reps',1,0,'Strengthens forearm muscles that protect the elbow.',['Swing arms, turn thumbs down','Light and smooth']],
+ ['Wrist weights: pronation swings',10,22,'10 reps',1,0,'Strengthens forearm muscles that protect the elbow.',['Start easy, about 70% effort','Swing arms, turn thumbs down','Light and smooth']],
  ['Wrist weights: two-arm throws',22,36,'10 reps',1,0,'Grooves a smooth arm path.',['Hands back behind head','Throw forward with both arms']],
  ['Wrist weights: Cuban press',36,50,'10 reps',1,0,'Strengthens the rotator cuff overhead.',['Elbows up at shoulder height','Rotate up, press, come back slow']],
  ['Wrist weights: pivot pickoffs',50,60,'10 reps',1,0,'Links hips and arm in the throwing motion.',['Pivot and throw, no ball','Smooth, not hard']]
@@ -174,7 +175,7 @@ E.sore={n:'Sore or pain?',r:'Read once',s:1,t:0,html:SORE,w:'Not sure? Treat it 
 const OLD={p0a:['intro','sore',...WARM,...ROLL,...mob,...band],p0b:[...WARM,...ROLL,...mob,...band],thr:['sore',...WARM,...ROLL,'erir','curl',...PULL,...WW,'pert','rev','piv','rollin','rock','walk','catch','up',...ROLL],rec:[...ROLL,'erstr',...HIPS,'erir',...PULL,'pert']};
 const SES=[
  {id:'p0a',n:'Throw day, weeks 1 and 2',sub:'Warmup and bands, then easy catch at 60 ft. About 35 min.',ic:'ball',cards:['intro','sore',...WARM,...mob,...band,'catch30']},
- {id:'thr',n:'Throw day, week 3 on',sub:'Warmup and bands, plyo wall drills, then catch.',ic:'ball',cards:['sore',...WARM,'erir','curl',...PULL,...WW,'pert','rev','piv','rollin','rock','walk','catch','up']},
+ {id:'thr',n:'Throw day, week 3 on',sub:'Warmup and bands, plyo wall drills, then catch.',ic:'ball',cards:['sore',...WARM,'erir','curl',...PULL,...WW,'pert','rev','piv','rollin','rock','walk','catch','up','pullr','pron']},
  {id:'rec',n:'Off day',sub:'Days between throw days, and the day after pitching. No throwing. About 12 min.',ic:'rest',cards:['erstr',...HIPS,'erir',...PULL,'pert']}
 ];
 const IC={band:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d2e"/><path d="M14 46c10-22 26-22 36 0" fill="none" stroke="#d2552b" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="46" r="5" fill="#f7f5ef"/><circle cx="50" cy="46" r="5" fill="#f7f5ef"/></svg>',
