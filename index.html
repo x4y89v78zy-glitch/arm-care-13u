@@ -8,14 +8,14 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#0f3d2e">
+<meta name="theme-color" content="#13294b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Arm care">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0b1f17);--card:light-dark(#fff,#123326);--ink:light-dark(#10231b,#eef3ee);--mute:light-dark(#5b6b62,#a9bcb0);--field:#0f3d2e;--clay:#d2552b;--chalk:#f7f5ef;--line:light-dark(#e2ddd2,#24493a)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0b1528);--card:light-dark(#fff,#13233f);--ink:light-dark(#0f1a2e,#eef3ee);--mute:light-dark(#56657a,#a9b8cc);--field:#13294b;--clay:#9bcbeb;--acct:light-dark(#1f5f99,#9bcbeb);--chalk:#f7f5ef;--line:light-dark(#e2ddd2,#24493a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -27,13 +27,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .top{background:var(--field);color:var(--chalk);padding:20px max(16px,4vw) 26px}
 .wrap{max-width:640px;margin:0 auto}
 .top h1{font-size:44px}
-.top p{margin:4px 0 0;color:#cfe0d4}
-#nm{width:100%;margin-top:14px;padding:12px 14px;border-radius:12px;border:2px solid #2f6b55;background:#0a2c21;color:var(--chalk);font-size:16px}
-#nm::placeholder{color:#8fb3a0}
+.top p{margin:4px 0 0;color:#d6e6f3}
+#nm{width:100%;margin-top:14px;padding:12px 14px;border-radius:12px;border:2px solid #3a5a8c;background:#0c1d38;color:var(--chalk);font-size:16px}
+#nm::placeholder{color:#8fa9c4}
 .playing .top p,.playing .top label.note,.playing #nm,.playing .week{display:none!important}.playing .top{padding-block:12px}.playing .top h1{font-size:28px}
 .week{display:flex;gap:6px;margin-top:16px;align-items:flex-end}
-.week div{flex:1;text-align:center;font-size:13px;color:#a9c7b6}
-.week p{display:none}.week i{display:block;height:34px;border-radius:8px;background:#1c5340;margin-bottom:4px}
+.week div{flex:1;text-align:center;font-size:13px;color:#a9c4dc}
+.week p{display:none}.week i{display:block;height:34px;border-radius:8px;background:#24406e;margin-bottom:4px}
 .week i.on{background:var(--clay)}
 .week i.pain{background:repeating-linear-gradient(45deg,var(--clay) 0 6px,#f7c948 6px 12px)}
 main{padding:20px max(16px,4vw) 40px}
@@ -41,7 +41,7 @@ main{padding:20px max(16px,4vw) 40px}
 .ses{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--card);color:var(--ink);text-align:left;border:2px solid var(--line);padding:14px;border-radius:16px;min-height:88px}
 .ses h3{font-size:24px}
 .ses small{color:var(--mute);font-size:14px}
-.ses .go{font:800 28px "Barlow Condensed",sans-serif;color:var(--clay)}
+.ses .go{font:800 28px "Barlow Condensed",sans-serif;color:var(--acct)}
 .ses svg{width:64px;height:64px}
 .note{color:var(--mute);font-size:14px;margin-top:16px}
 .bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:4px 0 14px}
@@ -52,15 +52,15 @@ main{padding:20px max(16px,4vw) 40px}
 .card h2{font-size:38px}
 .dose{display:flex;gap:10px;flex-wrap:wrap}
 .dose span{background:var(--field);color:var(--chalk);border-radius:12px;padding:8px 14px;font:800 26px "Barlow Condensed",sans-serif}
-.dose span em{font:600 14px Barlow,sans-serif;font-style:normal;color:#bcd6c6;display:block}
+.dose span em{font:600 14px Barlow,sans-serif;font-style:normal;color:#bcd3e6;display:block}
 .vid{position:relative;aspect-ratio:16/9;width:100%;}.vid.tall{aspect-ratio:9/16;max-width:min(100%,calc(62vh*9/16));margin:0 auto}.vid{border-radius:16px;overflow:hidden;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.src{margin:-8px 0 0;text-align:center;font-size:13px;color:var(--mute)}.why{margin:0;font-size:18px;font-weight:600;border-left:4px solid var(--clay);padding-left:12px}.field svg{width:100%;border-radius:16px;display:block}
 ol.moves{margin:0;padding:0 0 0 0;list-style:none;counter-reset:m;display:grid;gap:6px}
 ol.moves li{counter-increment:m;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start;font-size:17px;font-weight:600}
-ol.moves li::before{content:counter(m);width:26px;height:26px;border-radius:50%;background:#0f3d2e;color:#fff;font-size:14px;display:grid;place-items:center;margin-top:1px}
+ol.moves li::before{content:counter(m);width:26px;height:26px;border-radius:50%;background:#13294b;color:#fff;font-size:14px;display:grid;place-items:center;margin-top:1px}
 .mvh{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
 ul.cues{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.cues li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;font-size:17px}
-ul.cues li::before{content:"";width:22px;height:22px;margin-top:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23d2552b'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+ul.cues li::before{content:"";width:22px;height:22px;margin-top:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%231f5f99'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .tm{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
 .tm svg{width:120px;height:120px}
 .tm .big{font-size:40px}
@@ -69,17 +69,17 @@ ul.cues li::before{content:"";width:22px;height:22px;margin-top:3px;background:u
 .sets i.on{background:var(--clay)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row>*{flex:1 1 140px}
-.pri{background:var(--clay);color:#fff}
+.pri{background:var(--clay);color:#13294b}
 .sec{background:var(--line);color:var(--ink)}
 .stop{font-size:14px;color:var(--mute);margin:0}
 .done h2{font-size:42px}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .yn button{min-height:72px;font-size:20px}
-.sp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sp div{border-radius:14px;padding:12px}.sp h4{margin:0 0 6px;font:800 22px 'Barlow Condensed',sans-serif}.sp ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:16px;font-weight:600}.ok{background:#dcefe3;color:#0f3d2e}.no{background:#fbe3d9;color:#5a1a05}.arm svg{width:100%;display:block;border-radius:16px}.lnk{background:transparent;color:var(--clay);text-decoration:underline;padding:4px;min-height:44px;font-weight:700}@media(max-width:380px){.sp{grid-template-columns:1fr}}
-.grp{margin:0 0 -10px;font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--clay)}.vid #yt,.vid>div>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sp div{border-radius:14px;padding:12px}.sp h4{margin:0 0 6px;font:800 22px 'Barlow Condensed',sans-serif}.sp ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:16px;font-weight:600}.ok{background:#dcefe3;color:#0f3d2e}.no{background:#fbe3d9;color:#5a1a05}.arm svg{width:100%;display:block;border-radius:16px}.lnk{background:transparent;color:var(--acct);text-decoration:underline;padding:4px;min-height:44px;font-weight:700}@media(max-width:380px){.sp{grid-template-columns:1fr}}
+.grp{margin:0 0 -10px;font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acct)}.vid #yt,.vid>div>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #tap{position:absolute;inset:0;z-index:2;cursor:pointer}#ctl{display:grid;gap:8px;margin-top:-6px}.pbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.pbar b{display:block;height:100%;width:0;background:var(--clay)}
-.inst{margin-top:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}.inst summary{font-weight:700;cursor:pointer;min-height:32px;color:var(--clay)}.inst p{margin:8px 0 0;font-size:16px}
-.nxt{margin:0 0 8px;font:800 18px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--clay)}.nxt.oth{margin:14px 0 0;color:var(--mute)}.ses.rec{border-color:var(--clay);box-shadow:0 0 0 3px rgba(210,85,43,.25)}
+.inst{margin-top:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}.inst summary{font-weight:700;cursor:pointer;min-height:32px;color:var(--acct)}.inst p{margin:8px 0 0;font-size:16px}
+.nxt{margin:0 0 8px;font:800 18px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acct)}.nxt.oth{margin:14px 0 0;color:var(--mute)}.ses.rec{border-color:var(--acct);box-shadow:0 0 0 3px rgba(210,85,43,.25)}
 .alert{background:#f7c948;color:#2a1d00;border-radius:16px;padding:16px;font-size:17px}
 textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;border-radius:12px;padding:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -87,18 +87,18 @@ textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;border-radius:12
 </head>
 <body>
 <header class="top"><div class="wrap">
-<h1>Arm care</h1>
+<h1><img src="icon-192.png" alt="" width="40" height="40" style="vertical-align:-6px;border-radius:8px;margin-right:10px">Arm care</h1>
 <p>Pick today's session. Watch, then do. Stop if anything hurts.</p>
-<label for="nm" class="note" style="color:#cfe0d4;display:block;margin-top:10px">Your first name (add last initial if a teammate has the same name). Check-ins go to your coach.</label>
+<label for="nm" class="note" style="color:#d6e6f3;display:block;margin-top:10px">Your first name (add last initial if a teammate has the same name). Check-ins go to your coach.</label>
 <input id="nm" placeholder="First name" autocomplete="off">
-<p class="note" style="color:#a9c7b6;margin:14px 0 0">Last 14 days</p><div class="week" id="wk" style="margin-top:6px"></div>
+<p class="note" style="color:#a9c4dc;margin:14px 0 0">Last 14 days</p><div class="week" id="wk" style="margin-top:6px"></div>
 </div></header>
 <form name="checkin" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="player"><input name="session"><input name="date"><input name="pain"></form>
 <main><div class="wrap" id="app"></div></main>
 
 <script>
 {
-const VER='2026-12-29f';
+const VER='2026-12-29g';
 const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{const m=/const VER='([^']+)'/.exec(h);if(m&&m[1]!==VER&&sessionStorage.getItem('ac.ver')!==m[1]){sessionStorage.setItem('ac.ver',m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}
 // Set to true to send each check-in automatically to the Netlify 'checkin' form.
@@ -169,7 +169,7 @@ const WW=SEG('C1DJgpjLqhQ','x',[
  ['Wrist weights: pivot pickoffs',50,60,'10 reps',1,0,'Links hips and arm in the throwing motion.',['Pivot and throw, no ball','Smooth, not hard']]
 ]);
 const mob=['erstr',...HIPS,...OVER],band=['erir','curl',...PULL,...WW,'pert'];
-const ARM='<svg viewBox="0 0 320 236" role="img" aria-label="Arm picture: red circles on the elbow and shoulder joints mean stop. Green muscles mean tired is OK."><rect width="320" height="236" fill="#0f3d2e"/><circle cx="70" cy="40" r="22" fill="#d9a07c"/><path d="M50 70h60l8 60H42z" fill="#d9a07c"/><path d="M108 74c30 4 60 14 82 26" stroke="#d9a07c" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M190 100c22 -18 40 -40 52 -62" stroke="#d9a07c" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="246" cy="30" r="13" fill="#d9a07c"/><ellipse cx="150" cy="86" rx="22" ry="9" fill="#5fb37f" opacity=".85" transform="rotate(16 150 86)"/><ellipse cx="218" cy="70" rx="18" ry="7" fill="#5fb37f" opacity=".85" transform="rotate(-55 218 70)"/><circle cx="110" cy="74" r="13" fill="none" stroke="#ff4d2e" stroke-width="5"/><circle cx="190" cy="104" r="12" fill="none" stroke="#ff4d2e" stroke-width="5"/><text x="20" y="160" fill="#ff8a6e" font-family="Barlow Condensed" font-weight="800" font-size="19">RED = elbow and shoulder joints</text><text x="20" y="182" fill="#ff8a6e" font-family="Barlow Condensed" font-weight="800" font-size="19">Pain here: STOP and tell</text><text x="20" y="206" fill="#8fd6a8" font-family="Barlow Condensed" font-weight="800" font-size="19">GREEN = muscles (upper arm, forearm)</text><text x="20" y="228" fill="#8fd6a8" font-family="Barlow Condensed" font-weight="800" font-size="19">Tired or achy here: OK</text></svg>';
+const ARM='<svg viewBox="0 0 320 236" role="img" aria-label="Arm picture: red circles on the elbow and shoulder joints mean stop. Green muscles mean tired is OK."><rect width="320" height="236" fill="#13294b"/><circle cx="70" cy="40" r="22" fill="#d9a07c"/><path d="M50 70h60l8 60H42z" fill="#d9a07c"/><path d="M108 74c30 4 60 14 82 26" stroke="#d9a07c" stroke-width="26" stroke-linecap="round" fill="none"/><path d="M190 100c22 -18 40 -40 52 -62" stroke="#d9a07c" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="246" cy="30" r="13" fill="#d9a07c"/><ellipse cx="150" cy="86" rx="22" ry="9" fill="#5fb37f" opacity=".85" transform="rotate(16 150 86)"/><ellipse cx="218" cy="70" rx="18" ry="7" fill="#5fb37f" opacity=".85" transform="rotate(-55 218 70)"/><circle cx="110" cy="74" r="13" fill="none" stroke="#ff4d2e" stroke-width="5"/><circle cx="190" cy="104" r="12" fill="none" stroke="#ff4d2e" stroke-width="5"/><text x="20" y="160" fill="#ff8a6e" font-family="Barlow Condensed" font-weight="800" font-size="19">RED = elbow and shoulder joints</text><text x="20" y="182" fill="#ff8a6e" font-family="Barlow Condensed" font-weight="800" font-size="19">Pain here: STOP and tell</text><text x="20" y="206" fill="#8fd6a8" font-family="Barlow Condensed" font-weight="800" font-size="19">GREEN = muscles (upper arm, forearm)</text><text x="20" y="228" fill="#8fd6a8" font-family="Barlow Condensed" font-weight="800" font-size="19">Tired or achy here: OK</text></svg>';
 const SORE='<div class="arm">'+ARM+'</div><div class="sp"><div class="ok"><h4>OK: normal sore</h4><ul><li>Muscles feel tired or achy</li><li>Loosens up when you warm up</li><li>Gone in a day or two</li></ul></div><div class="no"><h4>STOP: tell coach and a parent</h4><ul><li>Pain in the elbow or shoulder joint</li><li>Sharp pain, or you feel a pop</li><li>It hurts while you throw</li><li>Swelling, numbness or tingling</li><li>Throws get slower or wild</li><li>Elbow or shoulder joint still hurts the next day, or hurts when resting</li></ul></div></div>';
 E.sore={n:'Sore or pain?',r:'Read once',s:1,t:0,html:SORE,w:'Not sure? Treat it as pain and tell someone. Telling early is how you keep playing.',c:[]};
 const OLD={p0a:['intro','sore',...WARM,...ROLL,...mob,...band],p0b:[...WARM,...ROLL,...mob,...band],thr:['sore',...WARM,...ROLL,'erir','curl',...PULL,...WW,'pert','rev','piv','rollin','rock','walk','catch','up',...ROLL],rec:[...ROLL,'erstr',...HIPS,'erir',...PULL,'pert']};
@@ -178,9 +178,9 @@ const SES=[
  {id:'thr',n:'Throw day, week 3 on',sub:'Warmup and bands, plyo wall drills, then catch.',ic:'ball',cards:['sore',...WARM,'erir','curl',...PULL,...WW,'pert','rev','piv','rollin','rock','walk','catch','up','pullr','pron']},
  {id:'rec',n:'Off day',sub:'Days between throw days, and the day after pitching. No throwing. About 12 min.',ic:'rest',cards:['erstr',...HIPS,'erir',...PULL,'pert']}
 ];
-const IC={band:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d2e"/><path d="M14 46c10-22 26-22 36 0" fill="none" stroke="#d2552b" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="46" r="5" fill="#f7f5ef"/><circle cx="50" cy="46" r="5" fill="#f7f5ef"/></svg>',
- ball:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d2e"/><circle cx="32" cy="32" r="18" fill="#f7f5ef"/><path d="M20 20c6 6 6 18 0 24M44 20c-6 6-6 18 0 24" fill="none" stroke="#d2552b" stroke-width="2.5" stroke-dasharray="3 3"/></svg>',
- rest:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f3d2e"/><path d="M40 16a17 17 0 1 0 10 28A14 14 0 0 1 40 16z" fill="#f7f5ef"/><circle cx="22" cy="20" r="2" fill="#d2552b"/><circle cx="16" cy="30" r="1.5" fill="#d2552b"/></svg>'};
+const IC={band:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#13294b"/><path d="M14 46c10-22 26-22 36 0" fill="none" stroke="#9bcbeb" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="46" r="5" fill="#f7f5ef"/><circle cx="50" cy="46" r="5" fill="#f7f5ef"/></svg>',
+ ball:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#13294b"/><circle cx="32" cy="32" r="18" fill="#f7f5ef"/><path d="M20 20c6 6 6 18 0 24M44 20c-6 6-6 18 0 24" fill="none" stroke="#9bcbeb" stroke-width="2.5" stroke-dasharray="3 3"/></svg>',
+ rest:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#13294b"/><path d="M40 16a17 17 0 1 0 10 28A14 14 0 0 1 40 16z" fill="#f7f5ef"/><circle cx="22" cy="20" r="2" fill="#9bcbeb"/><circle cx="16" cy="30" r="1.5" fill="#9bcbeb"/></svg>'};
 const TALL=['0KHE7wQ6bME','KxltfefBKfY','Ye4PoLsH5O0','PmtJiwaiANA'];
 const FIELD='<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#0f3d2e"/><path d="M160 170 60 70a141 141 0 0 1 200 0z" fill="#1d5a43"/><path d="M160 150 110 100 160 50 210 100z" fill="#b5653f"/><path d="M160 150 110 100 160 50 210 100z" fill="none" stroke="#f7f5ef" stroke-width="2"/><circle cx="160" cy="102" r="6" fill="#d9a07c"/><path d="M40 160C100 20 220 20 280 160" fill="none" stroke="#f7f5ef" stroke-width="3" stroke-dasharray="6 8"/><text x="160" y="30" fill="#f7f5ef" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="20">Back up to your distance, then walk in</text></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -246,7 +246,7 @@ function card(){
  const ses=SES.find(x=>x.id===st.s);if(st.i>=ses.cards.length)st.i=ses.cards.length-1;const k=ses.cards[st.i],e=E[k],tot=ses.cards.length;st.k=k;sv('ac.run',st);
  const pct=Math.round(st.i/tot*100);
  const sets=e.s>1?'<div class="sets" aria-label="Sets">'+Array.from({length:e.s},(_,j)=>'<i class="'+(j<st.set?'on':'')+'"></i>').join('')+'</div>':'';
- const tm=e.t?'<div class="tm"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="#d2552b" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/><text id="sec" x="60" y="70" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="34" fill="currentColor">'+fmt(e.t)+'</text></svg><div><button class="pri" id="go">Start timer</button></div></div>':'';
+ const tm=e.t?'<div class="tm"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="#1f5f99" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/><text id="sec" x="60" y="70" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="34" fill="currentColor">'+fmt(e.t)+'</text></svg><div><button class="pri" id="go">Start timer</button></div></div>':'';
  app.innerHTML='<div class="hd"><button id="x">Quit</button><span>'+(st.i+1)+' of '+tot+'</span><button id="bk"'+(st.i?'':' disabled')+'>Back</button></div><div class="bar"><b style="width:'+pct+'%"></b></div>'+
  '<article class="card">'+(e.g?'<p class="grp">'+GN[e.g]+' '+e.gi+' of '+e.gn+'</p>':'')+'<h2>'+esc(e.n)+'</h2>'+
  (e.v&&e.b?'<div class="vid'+(TALL.includes(e.v)?' tall':'')+'"><div id="yt"></div></div><div id="ctl"><div class="row"><button class="pri" id="pl">Play this move</button><button class="sec" id="snd" style="flex:0 0 auto">Sound on</button></div><div class="pbar"><b id="pb"></b></div></div><p class="src">Plays just this move ('+(e.b-e.a)+' sec), then stops. Clip: '+esc(e.src||'Driveline Baseball')+'</p>':e.v?'<div class="vid'+(TALL.includes(e.v)?' tall':'')+'"><iframe src="https://www.youtube-nocookie.com/embed/'+e.v+'?playsinline=1&rel=0&modestbranding=1'+(k==='intro'?'':'&mute=1')+(e.b?'&start='+e.a+'&end='+e.b:'')+'" title="'+esc(e.n)+' demo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="src">'+(e.b?'Plays just this move. Tap play again to repeat. ':'')+'Clip: '+esc(e.src||'Driveline Baseball')+'</p>':e.html?e.html:'<div class="field">'+FIELD+'</div>')+'<p class="why">'+esc(e.w)+'</p>'+
