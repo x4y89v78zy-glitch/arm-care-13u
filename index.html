@@ -79,6 +79,7 @@ ul.cues li::before{content:"";width:22px;height:22px;margin-top:3px;background:u
 .grp{margin:0 0 -10px;font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--clay)}.vid #yt,.vid>div>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #tap{position:absolute;inset:0;z-index:2;cursor:pointer}#ctl{display:grid;gap:8px;margin-top:-6px}.pbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.pbar b{display:block;height:100%;width:0;background:var(--clay)}
 .inst{margin-top:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}.inst summary{font-weight:700;cursor:pointer;min-height:32px;color:var(--clay)}.inst p{margin:8px 0 0;font-size:16px}
+.nxt{margin:0 0 8px;font:800 18px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--clay)}.nxt.oth{margin:14px 0 0;color:var(--mute)}.ses.rec{border-color:var(--clay);box-shadow:0 0 0 3px rgba(210,85,43,.25)}
 .alert{background:#f7c948;color:#2a1d00;border-radius:16px;padding:16px;font-size:17px}
 textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;border-radius:12px;padding:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -97,7 +98,7 @@ textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;border-radius:12
 
 <script>
 {
-const VER='2026-12-29d';
+const VER='2026-12-29e';
 const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{const m=/const VER='([^']+)'/.exec(h);if(m&&m[1]!==VER&&sessionStorage.getItem('ac.ver')!==m[1]){sessionStorage.setItem('ac.ver',m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}
 // Set to true to send each check-in automatically to the Netlify 'checkin' form.
@@ -188,21 +189,33 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 let log=ld('ac.log',[]),st=ld('ac.run',null),timer=null;
 const app=document.getElementById('app'),nm=document.getElementById('nm');
 nm.value=ld('ac.name','');
-nm.addEventListener('input',()=>sv('ac.name',nm.value.trim()));
+nm.addEventListener('input',()=>{sv('ac.name',nm.value.trim());if(!document.body.classList.contains('playing')&&document.querySelector('.pick'))home()});
+const who=()=>nm.value.trim().toLowerCase();
+const mine=()=>log.filter(x=>!x.p||x.p===who());
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function plan(){
+ const m=mine().slice().sort((a,b)=>a.ts-b.ts),t=today(),y=new Date();y.setDate(y.getDate()-1);const yd=dstr(y);
+ const thr=m.filter(x=>x.s==='p0a'||x.s==='thr');const first=thr[0];
+ const wk3=first&&(Date.now()-new Date(first.d+'T12:00'))/864e5>=14;
+ const last=m[m.length-1];const throwId=wk3?'thr':'p0a';
+ let id=throwId;if(last&&(last.s==='p0a'||last.s==='thr')&&last.d>=yd)id='rec';
+ return {id,later:!!(last&&last.d===t)};
+}
 
 function week(){
  const out=[],d=new Date();d.setDate(d.getDate()-13);
  for(let i=0;i<14;i++){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-  const e=log.filter(x=>x.d===k);const cls=e.some(x=>x.pain)?'pain':e.length?'on':'';
+  const e=mine().filter(x=>x.d===k);const cls=e.some(x=>x.pain)?'pain':e.length?'on':'';
   out.push('<div><i class="'+cls+'" title="'+k+'"></i>'+(i%2?'&nbsp;':'MTWTFSS'[(d.getDay()+6)%7])+'</div>');d.setDate(d.getDate()+1)}
- const n=log.filter(x=>{const a=new Date(x.d+'T12:00');return (Date.now()-a)/864e5<7}).length;
+ const n=mine().filter(x=>{const a=new Date(x.d+'T12:00');return (Date.now()-a)/864e5<7}).length;
  document.getElementById('wk').innerHTML=out.join('')+'';
  document.getElementById('wk').setAttribute('aria-label','Last 14 days: '+n+' sessions in the last 7 days');
 }
 function home(){
  document.body.classList.remove('playing');clearInterval(timer);ytStop();st=null;sv('ac.run',null);
- app.innerHTML='<div class="pick">'+SES.map(s=>'<button class="ses" data-s="'+s.id+'">'+IC[s.ic]+'<span><h3>'+s.n+'</h3><small>'+s.sub+' '+s.cards.length+' cards.</small></span><span class="go">Go</span></button>').join('')+'</div>'+
- '<button class="lnk" id="sp">Sore or pain? How to tell</button>'+(standalone?'':'<details class="inst"><summary>Put Arm care on your phone</summary><p><b>iPhone (Safari):</b> tap the Share button (square with an arrow), scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.</p><p><b>Android (Chrome):</b> tap the three dots at the top right, tap <b>Add to Home screen</b> or <b>Install app</b>, then <b>Add</b>.</p><p>Then open Arm care from the icon. It opens full screen, like an app.</p></details>')+'<p class="note">Throw every other day, with an off day in between. Never throw two days in a row. Weeks 1 and 2: easy catch at 60 ft, building toward 90 ft. Week 3 on: coach tells you when to switch to the week 3 throw day.</p>'+
+ const pl=plan(),ord=[SES.find(x=>x.id===pl.id),...SES.filter(x=>x.id!==pl.id)];
+ app.innerHTML='<p class="nxt">'+(pl.later?'Done for today. Next time:':'Today:')+'</p><div class="pick">'+ord.map((s,i)=>(i===1?'<p class="nxt oth">Other sessions</p>':'')+'<button class="ses'+(i===0?' rec':'')+'" data-s="'+s.id+'">'+IC[s.ic]+'<span><h3>'+s.n+'</h3><small>'+s.sub+' '+s.cards.length+' cards.</small></span><span class="go">Go</span></button>').join('')+'</div>'+
+ '<button class="lnk" id="sp">Sore or pain? How to tell</button>'+(standalone?'':'<details class="inst"><summary>Put Arm care on your phone</summary><p><b>iPhone (Safari):</b> tap the Share button (square with an arrow), scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.</p><p><b>Android (Chrome):</b> tap the three dots at the top right, tap <b>Add to Home screen</b> or <b>Install app</b>, then <b>Add</b>.</p><p>Then open Arm care from the icon. It opens full screen, like an app.</p></details>')+'<p class="note">Throw day, then off day, then throw day. The top session is the one to do next. Never throw two days in a row. Weeks 1 and 2: easy catch at 60 ft, building toward 90 ft. Week 3 on: coach tells you when to switch to the week 3 throw day.</p>'+
  '<p class="note">Demo clips are from Driveline Baseball\'s YouTube channel, except the 3 overhead stretches.</p>';
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>start(b.dataset.s));document.getElementById('sp').onclick=()=>guide(home);
  week();
@@ -267,7 +280,7 @@ function guide(back){
  document.getElementById('gb').onclick=()=>back();
 }
 function save(ses,pain){
- log.push({d:today(),s:ses.id,pain,ts:Date.now()});
+ log.push({d:today(),s:ses.id,pain,ts:Date.now(),p:who()});
  const fd=new URLSearchParams({'form-name':'checkin',player:nm.value.trim()||'(no name)',session:ses.n,date:today(),pain:pain?'YES':'no','bot-field':''});
  if(AUTO_SEND)fetch('https://arm-care-13u.netlify.app/',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()}).then(()=>{const el=document.getElementById('sent');if(el)el.textContent='Sent to coach.'}).catch(()=>{const el=document.getElementById('sent');if(el)el.textContent='No connection, so coach did not get this one.'});log=log.slice(-200);sv('ac.log',log);sv('ac.run',null);week();
  const name=nm.value.trim()||'Player';
