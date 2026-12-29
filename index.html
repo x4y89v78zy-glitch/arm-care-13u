@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0b1528);--card:light-dark(#fff,#13233f);--ink:light-dark(#0f1a2e,#eef3ee);--mute:light-dark(#56657a,#a9b8cc);--field:#13294b;--clay:#9bcbeb;--acct:light-dark(#1f5f99,#9bcbeb);--chalk:#f7f5ef;--line:light-dark(#e2ddd2,#24493a)}
+:root{color-scheme:light dark;--bg:light-dark(#eef2f7,#0b1528);--card:light-dark(#fff,#13233f);--ink:light-dark(#0f1a2e,#eef3ee);--mute:light-dark(#56657a,#a9b8cc);--field:#13294b;--clay:#9bcbeb;--acct:light-dark(#1f5f99,#9bcbeb);--chalk:#f7f5ef;--line:light-dark(#dde3ea,#263d63)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -98,9 +98,9 @@ textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;border-radius:12
 
 <script>
 {
-const VER='2026-12-29g';
+const VER='2026-12-29h';
 const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{const m=/const VER='([^']+)'/.exec(h);if(m&&m[1]!==VER&&sessionStorage.getItem('ac.ver')!==m[1]){sessionStorage.setItem('ac.ver',m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}
+function verCheck(){try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{const m=/const VER='([^']+)'/.exec(h);if(m&&m[1]!==VER&&sessionStorage.getItem('ac.ver')!==m[1]){sessionStorage.setItem('ac.ver',m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}}verCheck();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verCheck()});addEventListener('pageshow',e=>{if(e.persisted)verCheck()});
 // Set to true to send each check-in automatically to the Netlify 'checkin' form.
 const AUTO_SEND=true;
 const E={
@@ -182,7 +182,7 @@ const IC={band:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fi
  ball:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#13294b"/><circle cx="32" cy="32" r="18" fill="#f7f5ef"/><path d="M20 20c6 6 6 18 0 24M44 20c-6 6-6 18 0 24" fill="none" stroke="#9bcbeb" stroke-width="2.5" stroke-dasharray="3 3"/></svg>',
  rest:'<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#13294b"/><path d="M40 16a17 17 0 1 0 10 28A14 14 0 0 1 40 16z" fill="#f7f5ef"/><circle cx="22" cy="20" r="2" fill="#9bcbeb"/><circle cx="16" cy="30" r="1.5" fill="#9bcbeb"/></svg>'};
 const TALL=['0KHE7wQ6bME','KxltfefBKfY','Ye4PoLsH5O0','PmtJiwaiANA'];
-const FIELD='<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#0f3d2e"/><path d="M160 170 60 70a141 141 0 0 1 200 0z" fill="#1d5a43"/><path d="M160 150 110 100 160 50 210 100z" fill="#b5653f"/><path d="M160 150 110 100 160 50 210 100z" fill="none" stroke="#f7f5ef" stroke-width="2"/><circle cx="160" cy="102" r="6" fill="#d9a07c"/><path d="M40 160C100 20 220 20 280 160" fill="none" stroke="#f7f5ef" stroke-width="3" stroke-dasharray="6 8"/><text x="160" y="30" fill="#f7f5ef" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="20">Back up to your distance, then walk in</text></svg>';
+const FIELD='<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#13294b"/><path d="M160 170 60 70a141 141 0 0 1 200 0z" fill="#24406e"/><path d="M160 150 110 100 160 50 210 100z" fill="#b5653f"/><path d="M160 150 110 100 160 50 210 100z" fill="none" stroke="#f7f5ef" stroke-width="2"/><circle cx="160" cy="102" r="6" fill="#d9a07c"/><path d="M40 160C100 20 220 20 280 160" fill="none" stroke="#f7f5ef" stroke-width="3" stroke-dasharray="6 8"/><text x="160" y="30" fill="#f7f5ef" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="20">Back up to your distance, then walk in</text></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
