@@ -5,6 +5,13 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arm care</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0f3d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arm care">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -71,6 +78,7 @@ ul.cues li::before{content:"";width:22px;height:22px;margin-top:3px;background:u
 .sp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sp div{border-radius:14px;padding:12px}.sp h4{margin:0 0 6px;font:800 22px 'Barlow Condensed',sans-serif}.sp ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:16px;font-weight:600}.ok{background:#dcefe3;color:#0f3d2e}.no{background:#fbe3d9;color:#5a1a05}.arm svg{width:100%;display:block;border-radius:16px}.lnk{background:transparent;color:var(--clay);text-decoration:underline;padding:4px;min-height:44px;font-weight:700}@media(max-width:380px){.sp{grid-template-columns:1fr}}
 .grp{margin:0 0 -10px;font:800 16px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--clay)}.vid #yt,.vid>div>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #tap{position:absolute;inset:0;z-index:2;cursor:pointer}#ctl{display:grid;gap:8px;margin-top:-6px}.pbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.pbar b{display:block;height:100%;width:0;background:var(--clay)}
+.inst{margin-top:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px}.inst summary{font-weight:700;cursor:pointer;min-height:32px;color:var(--clay)}.inst p{margin:8px 0 0;font-size:16px}
 .alert{background:#f7c948;color:#2a1d00;border-radius:16px;padding:16px;font-size:17px}
 textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;border-radius:12px;padding:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -89,7 +97,8 @@ textarea{width:100%;min-height:90px;font:16px Barlow,sans-serif;border-radius:12
 
 <script>
 {
-const VER='2026-12-29b';
+const VER='2026-12-29c';
+const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(h=>{const m=/const VER='([^']+)'/.exec(h);if(m&&m[1]!==VER&&sessionStorage.getItem('ac.ver')!==m[1]){sessionStorage.setItem('ac.ver',m[1]);location.replace(location.pathname+'?v='+m[1])}}).catch(()=>{})}catch(e){}
 // Set to true to send each check-in automatically to the Netlify 'checkin' form.
 const AUTO_SEND=true;
@@ -193,7 +202,7 @@ function week(){
 function home(){
  document.body.classList.remove('playing');clearInterval(timer);ytStop();st=null;sv('ac.run',null);
  app.innerHTML='<div class="pick">'+SES.map(s=>'<button class="ses" data-s="'+s.id+'">'+IC[s.ic]+'<span><h3>'+s.n+'</h3><small>'+s.sub+' '+s.cards.length+' cards.</small></span><span class="go">Go</span></button>').join('')+'</div>'+
- '<button class="lnk" id="sp">Sore or pain? How to tell</button>'+'<p class="note">Throw every other day, with an off day in between. Never throw two days in a row. Weeks 1 and 2: easy catch only, 30 ft max. Week 3 on: coach tells you when to switch to the week 3 throw day.</p>'+
+ '<button class="lnk" id="sp">Sore or pain? How to tell</button>'+(standalone?'':'<details class="inst"><summary>Put Arm care on your phone</summary><p><b>iPhone (Safari):</b> tap the Share button (square with an arrow), scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.</p><p><b>Android (Chrome):</b> tap the three dots at the top right, tap <b>Add to Home screen</b> or <b>Install app</b>, then <b>Add</b>.</p><p>Then open Arm care from the icon. It opens full screen, like an app.</p></details>')+'<p class="note">Throw every other day, with an off day in between. Never throw two days in a row. Weeks 1 and 2: easy catch only, 30 ft max. Week 3 on: coach tells you when to switch to the week 3 throw day.</p>'+
  '<p class="note">Demo clips are from Driveline Baseball\'s YouTube channel, except the 3 overhead stretches.</p>';
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>start(b.dataset.s));document.getElementById('sp').onclick=()=>guide(home);
  week();
